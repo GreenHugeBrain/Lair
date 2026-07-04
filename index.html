@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Lair — საუზმე ყოველთვის. გიორგი ჩიტაიას 14, თბილისი</title>
+  <meta name="description" content="Coffee Lair — სირნიკი, ბენედიქტი, ვაფლი, ყავა ნებისმიერ დროს. საუზმე 24/7. ☎ 551 12 83 07" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&family=Lora:ital@1&family=Noto+Sans+Georgian:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+    :root {
+      --char:   #111111;
+      --char2:  #1c1c1c;
+      --char3:  #282828;
+      --yolk:   #f0b832;
+      --yolk-lt:#f5cc58;
+      --yolk-dim:rgba(240,184,50,0.12);
+      --yolk-border:rgba(240,184,50,0.3);
+      --coral:  #e86840;
+      --coral-lt:#f08060;
+      --white:  #fafaf8;
+      --off:    #f3f0ea;
+      --off2:   #ece8df;
+      --ink:    #111111;
+      --grey:   #888888;
+      --border: rgba(17,17,17,0.1);
+      --border2:rgba(17,17,17,0.06);
+    }
+
+    html { scroll-behavior:smooth; overflow-x:hidden; }
+    body {
+      font-family:'Space Grotesk','Noto Sans Georgian',sans-serif;
+      background:var(--white); color:var(--ink); overflow-x:hidden; cursor:none;
+    }
+
+    /* ── CURSOR ── */
+    #cur {
+      position:fixed; z-index:9999; pointer-events:none;
+      width:14px; height:14px; border-radius:50%;
+      background:var(--yolk); transform:translate(-50%,-50%);
+      transition:width 0.25s,height 0.25s,background 0.2s;
+      mix-blend-mode:multiply;
+    }
+    #cur.h { width:40px; height:40px; background:rgba(240,184,50,0.35); }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:24px 60px; transition:all 0.4s;
+    }
+    nav.s {
+      background:rgba(250,250,248,0.96);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border2);
+      padding:14px 60px;
+      box-shadow:0 4px 24px rgba(17,17,17,0.05);
+    }
+    .logo { text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .logo-mark {
+      width:36px; height:36px; border-radius:8px;
+      background:var(--char); display:flex; align-items:center; justify-content:center;
+      font-family:'Syne',sans-serif; font-size:1rem; font-weight:800; color:var(--yolk);
+    }
+    .logo-text {
+      font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:800;
+      color:var(--char); letter-spacing:-0.02em;
+    }
+    .logo-text span { color:var(--yolk); }
+    .nav-links { display:flex; gap:34px; list-style:none; }
+    .nav-links a {
+      text-decoration:none; color:var(--grey);
+      font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+      transition:color 0.25s;
+    }
+    .nav-links a:hover { color:var(--char); }
+    .nav-order {
+      padding:10px 22px; border-radius:6px;
+      background:var(--char); color:var(--yolk);
+      font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+      text-decoration:none; transition:all 0.3s;
+    }
+    .nav-order:hover { background:var(--yolk); color:var(--char); transform:translateY(-1px); box-shadow:0 8px 20px rgba(240,184,50,0.3); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height:100vh; background:var(--char);
+      display:flex; align-items:center; overflow:hidden; position:relative;
+    }
+    /* Huge type background */
+    .hero-bg-type {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      font-family:'Syne',sans-serif; font-size:clamp(14rem,22vw,26rem);
+      font-weight:800; color:rgba(255,255,255,0.025);
+      white-space:nowrap; pointer-events:none; user-select:none; line-height:1;
+      letter-spacing:-0.04em;
+    }
+    /* Yolk glow */
+    .hero-glow {
+      position:absolute; width:500px; height:500px; border-radius:50%;
+      background:radial-gradient(circle,rgba(240,184,50,0.12) 0%,transparent 70%);
+      top:50%; left:65%; transform:translate(-50%,-50%);
+      animation:glowPulse 6s ease-in-out infinite;
+    }
+    @keyframes glowPulse { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1;} 50%{transform:translate(-50%,-50%) scale(1.2);opacity:0.7;} }
+    .hero-grid-lines {
+      position:absolute; inset:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);
+      background-size:60px 60px;
+    }
+
+    .hero-inner {
+      position:relative; z-index:2;
+      max-width:1200px; margin:0 auto; padding:120px 60px 80px;
+      display:grid; grid-template-columns:1fr 0.85fr; gap:60px; align-items:center;
+    }
+    .hero-pill {
+      display:inline-flex; align-items:center; gap:10px;
+      background:rgba(240,184,50,0.12); border:1px solid var(--yolk-border);
+      border-radius:100px; padding:8px 18px;
+      font-size:0.65rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--yolk); margin-bottom:24px;
+      animation:fu 0.7s ease both;
+    }
+    .pill-dot { width:6px; height:6px; border-radius:50%; background:var(--yolk); animation:blink 2s ease infinite; }
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+    h1 {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(3.5rem,8vw,7rem);
+      font-weight:800; line-height:0.92;
+      color:var(--white); letter-spacing:-0.04em;
+      margin-bottom:18px;
+      animation:fu 0.7s 0.08s ease both;
+    }
+    h1 .yolk { color:var(--yolk); display:block; }
+    h1 .small { font-size:0.45em; font-weight:400; display:block; color:rgba(250,250,248,0.4); letter-spacing:-0.01em; margin-top:4px; font-family:'Space Grotesk',sans-serif; }
+    .hero-tagline {
+      font-family:'Lora',serif; font-style:italic;
+      font-size:1.1rem; color:rgba(250,250,248,0.45);
+      margin-bottom:36px; line-height:1.7;
+      animation:fu 0.7s 0.16s ease both;
+    }
+    .hero-tags {
+      display:flex; gap:8px; flex-wrap:wrap; margin-bottom:36px;
+      animation:fu 0.7s 0.22s ease both;
+    }
+    .htag {
+      padding:8px 16px; border-radius:6px;
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+      color:rgba(250,250,248,0.65); font-size:0.7rem; font-weight:600; letter-spacing:0.04em;
+      transition:all 0.2s;
+    }
+    .htag:hover { background:rgba(240,184,50,0.15); border-color:var(--yolk-border); color:var(--yolk); }
+    .hero-btns {
+      display:flex; gap:12px; flex-wrap:wrap;
+      animation:fu 0.7s 0.28s ease both;
+    }
+    .btn-yolk {
+      padding:14px 30px; border-radius:8px;
+      background:var(--yolk); color:var(--char);
+      font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+      text-decoration:none; transition:all 0.3s; position:relative; overflow:hidden;
+    }
+    .btn-yolk::before {
+      content:''; position:absolute; inset:0; background:var(--yolk-lt);
+      transform:translateX(-100%); transition:transform 0.35s;
+    }
+    .btn-yolk:hover::before { transform:translateX(0); }
+    .btn-yolk:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(240,184,50,0.4); }
+    .btn-yolk span { position:relative; z-index:1; }
+    .btn-outline-w {
+      padding:14px 30px; border-radius:8px;
+      border:1.5px solid rgba(255,255,255,0.15); color:rgba(250,250,248,0.7);
+      font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+      text-decoration:none; transition:all 0.3s;
+    }
+    .btn-outline-w:hover { border-color:rgba(255,255,255,0.4); color:var(--white); transform:translateY(-2px); }
+
+    /* Hero right — stacked food cards */
+    .hero-right {
+      position:relative; height:560px;
+      animation:fu 0.8s 0.2s ease both;
+    }
+    .hcard {
+      position:absolute; border-radius:16px; overflow:hidden;
+      box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    }
+    .hcard img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.7s; }
+    .hcard:hover img { transform:scale(1.05); }
+    .hc-main { width:290px; height:360px; top:0; left:30px; animation:floatA 8s ease-in-out infinite; border-radius:16px 16px 60px 16px; }
+    .hc-sec  { width:220px; height:260px; bottom:10px; right:0; animation:floatB 10s ease-in-out infinite; border-radius:60px 16px 16px 16px; }
+    @keyframes floatA{0%,100%{transform:translateY(0) rotate(-1.5deg);}50%{transform:translateY(-14px) rotate(-1.5deg);}}
+    @keyframes floatB{0%,100%{transform:translateY(0) rotate(2deg);}50%{transform:translateY(-10px) rotate(2deg);}}
+    /* stat badge */
+    .hbadge {
+      position:absolute; top:20px; right:-10px; z-index:5;
+      background:var(--yolk); border-radius:12px; padding:16px 20px;
+      box-shadow:0 12px 30px rgba(240,184,50,0.4);
+      animation:floatB 12s ease-in-out infinite;
+    }
+    .hbadge-n { font-family:'Syne',sans-serif; font-weight:800; font-size:2rem; color:var(--char); line-height:1; }
+    .hbadge-l { font-size:0.6rem; font-weight:700; color:rgba(17,17,17,0.55); text-transform:uppercase; letter-spacing:0.1em; margin-top:3px; }
+    /* rule badge */
+    .hrule-badge {
+      position:absolute; bottom:220px; left:-10px; z-index:5;
+      background:var(--char3); border-radius:12px; padding:14px 18px;
+      border:1px solid rgba(255,255,255,0.1);
+      animation:floatA 11s ease-in-out infinite;
+    }
+    .hrb-icon { font-size:1.8rem; margin-bottom:6px; }
+    .hrb-text { font-size:0.6rem; font-weight:700; color:var(--yolk); text-transform:uppercase; letter-spacing:0.1em; }
+    .hrb-sub  { font-size:0.58rem; color:rgba(250,250,248,0.3); margin-top:2px; }
+
+    @keyframes fu{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ── TICKER ── */
+    .ticker { background:var(--yolk); padding:10px 0; overflow:hidden; }
+    .ticker-inner { display:flex; animation:tick 24s linear infinite; white-space:nowrap; }
+    .tick-item {
+      color:rgba(17,17,17,0.65); font-size:0.62rem; font-weight:800;
+      letter-spacing:0.2em; text-transform:uppercase; padding:0 26px;
+      display:flex; align-items:center; gap:26px;
+    }
+    .tick-item::after { content:'☕'; font-size:0.7rem; }
+    @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+    /* ── REVEAL ── */
+    .rv  {opacity:0;transform:translateY(26px);transition:opacity 0.75s ease,transform 0.75s ease;}
+    .rvl {opacity:0;transform:translateX(-30px);transition:opacity 0.75s ease,transform 0.75s ease;}
+    .rvr {opacity:0;transform:translateX(30px); transition:opacity 0.75s ease,transform 0.75s ease;}
+    .rv.on,.rvl.on,.rvr.on{opacity:1;transform:none;}
+    .d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}
+    .d4{transition-delay:.24s}.d5{transition-delay:.30s}.d6{transition-delay:.36s}
+
+    /* ── LAYOUT ── */
+    .sec{padding:100px 60px;}
+    .ct{max-width:1200px;margin:0 auto;}
+    .eyebrow {
+      display:inline-flex;align-items:center;gap:10px;
+      font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
+      color:var(--coral);margin-bottom:14px;
+    }
+    .eyebrow::before{content:'▸';font-size:0.6rem;}
+    .h2 {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;
+      line-height:0.95;letter-spacing:-0.03em;color:var(--char);margin-bottom:14px;
+    }
+    .h2 em{font-style:italic;color:var(--yolk);font-family:'Lora',serif;font-size:0.9em;}
+    .sub{font-size:0.9rem;color:var(--grey);line-height:1.9;font-weight:400;max-width:440px;}
+
+    /* ── MANIFESTO ── */
+    #manifesto{background:var(--off);padding:80px 60px;}
+    .mf-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .mf-left .h2{font-size:clamp(2rem,4.5vw,3.4rem);}
+    .mf-left .sub{margin-bottom:28px;}
+    .mf-rule{font-family:'Lora',serif;font-style:italic;font-size:1.05rem;color:var(--grey);border-left:3px solid var(--yolk);padding-left:18px;line-height:1.8;margin-top:28px;}
+    .mf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    .mf-stat{background:var(--white);border:1px solid var(--border2);border-radius:12px;padding:22px 20px;text-align:center;transition:transform 0.3s,box-shadow 0.3s;}
+    .mf-stat:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(17,17,17,0.07);}
+    .mf-stat-n{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;color:var(--char);line-height:1;}
+    .mf-stat-l{font-size:0.62rem;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:0.1em;margin-top:5px;}
+    .mf-stat-u{color:var(--yolk);}
+    .mf-img{position:relative;}
+    .mf-img-main{border-radius:20px;overflow:hidden;aspect-ratio:4/5;}
+    .mf-img-main img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s;}
+    .mf-img-main:hover img{transform:scale(1.04);}
+    .mf-overlay{
+      position:absolute;bottom:-16px;right:-16px;
+      background:var(--char);border-radius:14px;padding:18px 22px;
+      box-shadow:0 12px 32px rgba(17,17,17,0.2);
+      animation:floatB 9s ease-in-out infinite;
+    }
+    .mf-overlay-top{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+    .mf-overlay-dot{width:8px;height:8px;border-radius:50%;background:#4eff6a;animation:blink 2s ease infinite;}
+    .mf-overlay-lbl{font-size:0.6rem;font-weight:700;color:rgba(250,250,248,0.5);text-transform:uppercase;letter-spacing:0.1em;}
+    .mf-overlay-text{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--yolk);}
+
+    /* ── MENU ── */
+    #menu{background:var(--white);}
+    .menu-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:20px;}
+    .menu-tabs{display:flex;gap:4px;background:var(--off2);border-radius:10px;padding:4px;}
+    .mtab{
+      padding:9px 18px;border-radius:7px;cursor:pointer;
+      background:transparent;border:none;
+      font-size:0.7rem;font-weight:700;color:var(--grey);
+      letter-spacing:0.06em;text-transform:uppercase;font-family:inherit;
+      transition:all 0.2s;
+    }
+    .mtab.active{background:var(--char);color:var(--yolk);}
+    .mtab:hover:not(.active){color:var(--char);}
+    .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .mi{
+      background:var(--off);border:1px solid var(--border2);border-radius:14px;
+      overflow:hidden;position:relative;transition:transform 0.35s,box-shadow 0.35s;
+    }
+    .mi::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--yolk),var(--coral));
+      transform:scaleX(0);transform-origin:left;transition:transform 0.35s;
+      z-index:1;
+    }
+    .mi:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(17,17,17,0.08);}
+    .mi:hover::before{transform:scaleX(1);}
+    .mi-img{height:180px;overflow:hidden;}
+    .mi-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s;}
+    .mi:hover .mi-img img{transform:scale(1.07);}
+    .mi-body{padding:18px 16px;}
+    .mi-cat{font-size:0.55rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--coral);margin-bottom:5px;}
+    .mi-name{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--char);margin-bottom:6px;line-height:1.2;}
+    .mi-desc{font-size:0.72rem;color:var(--grey);line-height:1.6;margin-bottom:12px;}
+    .mi-foot{display:flex;justify-content:space-between;align-items:center;}
+    .mi-price{font-family:'Syne',sans-serif;font-weight:700;color:var(--char);font-size:0.9rem;}
+    .mi-hot{font-size:0.55rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--yolk);background:var(--yolk-dim);border:1px solid var(--yolk-border);border-radius:4px;padding:3px 8px;}
+
+    /* ── ALL-DAY BANNER ── */
+    #allday{background:var(--char);padding:80px 60px;text-align:center;position:relative;overflow:hidden;}
+    .ad-bg{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      font-family:'Syne',sans-serif;font-size:18rem;font-weight:800;
+      color:rgba(255,255,255,0.02);white-space:nowrap;pointer-events:none;user-select:none;
+      letter-spacing:-0.04em;
+    }
+    #allday .h2{color:var(--white);}
+    #allday .h2 em{color:var(--yolk);}
+    .ad-rule{
+      font-family:'Lora',serif;font-style:italic;
+      font-size:1.1rem;color:rgba(250,250,248,0.35);
+      max-width:600px;margin:0 auto 36px;line-height:1.8;position:relative;z-index:2;
+    }
+    .ad-times{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px;position:relative;z-index:2;}
+    .adtime{
+      padding:12px 22px;border-radius:8px;
+      background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+      font-size:0.78rem;font-weight:700;color:rgba(250,250,248,0.7);
+      transition:all 0.2s;letter-spacing:0.04em;
+    }
+    .adtime:hover{background:var(--yolk-dim);border-color:var(--yolk-border);color:var(--yolk);}
+    .ad-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative;z-index:2;}
+
+    /* ── REVIEWS ── */
+    #reviews{background:var(--off);}
+    .rev-top-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:20px;}
+    .rev-score-inline{display:flex;align-items:center;gap:16px;}
+    .rev-num{font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:var(--char);line-height:1;}
+    .rev-stars{color:var(--yolk);font-size:0.9rem;letter-spacing:3px;margin-bottom:3px;}
+    .rev-of{font-size:0.65rem;color:var(--grey);letter-spacing:0.08em;}
+    .rev-tags-row{display:flex;gap:8px;flex-wrap:wrap;}
+    .rtag{
+      padding:7px 16px;border-radius:6px;
+      border:1.5px solid var(--border);font-size:0.7rem;font-weight:700;
+      color:var(--char);letter-spacing:0.04em;transition:all 0.2s;
+      background:var(--white);
+    }
+    .rtag:hover{background:var(--char);color:var(--yolk);border-color:var(--char);}
+    .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    .rc{
+      background:var(--white);border:1px solid var(--border2);
+      border-radius:14px;padding:26px;transition:transform 0.3s,box-shadow 0.3s;
+      position:relative;
+    }
+    .rc:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(17,17,17,0.07);}
+    .rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+    .rc-stars{color:var(--yolk);font-size:0.75rem;letter-spacing:2px;}
+    .rc-flag{font-size:1.1rem;}
+    .rc-text{font-size:0.84rem;color:var(--char);line-height:1.75;margin-bottom:18px;font-style:italic;}
+    .rc-owner{
+      background:var(--off);border-radius:8px;padding:12px 14px;
+      margin-bottom:14px;border-left:3px solid var(--yolk);
+    }
+    .rc-owner-l{font-size:0.55rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yolk);margin-bottom:4px;}
+    .rc-owner-t{font-size:0.74rem;color:var(--grey);line-height:1.55;}
+    .rc-foot{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--border2);}
+    .rc-av{
+      width:36px;height:36px;border-radius:8px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:0.85rem;color:var(--white);flex-shrink:0;
+    }
+    .rc-av-a{background:linear-gradient(135deg,#111,#333);}
+    .rc-av-b{background:linear-gradient(135deg,#e86840,#c04020);}
+    .rc-av-c{background:linear-gradient(135deg,#4a7a50,#2a5a30);}
+    .rc-name{font-weight:700;color:var(--char);font-size:0.8rem;}
+    .rc-meta{font-size:0.6rem;color:var(--grey);}
+
+    /* ── PHOTOS ── */
+    #gallery{background:var(--char);padding:80px 60px;}
+    .gal-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;}
+    .gal-head .h2{color:var(--white);}
+    .gal-head .h2 em{color:var(--yolk);}
+    .gal-head .eyebrow{color:var(--yolk);}
+    .ig-link{
+      display:flex;align-items:center;gap:8px;
+      color:var(--yolk);font-size:0.72rem;font-weight:700;text-decoration:none;
+      letter-spacing:0.06em;text-transform:uppercase;border-bottom:1.5px solid var(--yolk-border);
+      padding-bottom:3px;transition:border-color 0.2s;
+    }
+    .ig-link:hover{border-color:var(--yolk);}
+    .photo-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:220px 200px;gap:8px;}
+    .pg{border-radius:12px;overflow:hidden;position:relative;}
+    .pg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s,filter 0.4s;filter:brightness(0.85);}
+    .pg:hover img{transform:scale(1.06);filter:brightness(1);}
+    .pg:nth-child(1){grid-column:span 5;}
+    .pg:nth-child(2){grid-column:span 4;}
+    .pg:nth-child(3){grid-column:span 3;}
+    .pg:nth-child(4){grid-column:span 3;}
+    .pg:nth-child(5){grid-column:span 5;}
+    .pg:nth-child(6){grid-column:span 4;}
+
+    /* ── VISIT ── */
+    #visit{background:var(--off);}
+    .visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start;}
+    .vi-card{background:var(--white);border:1px solid var(--border2);border-radius:16px;overflow:hidden;}
+    .vi-head{padding:26px 28px;background:var(--char);}
+    .vi-head-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+    .vi-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);letter-spacing:-0.02em;}
+    .open-badge{
+      display:flex;align-items:center;gap:7px;
+      background:rgba(240,184,50,0.15);border:1px solid var(--yolk-border);
+      border-radius:6px;padding:5px 12px;
+    }
+    .open-dot{width:6px;height:6px;border-radius:50%;background:#4eff6a;animation:blink 2s ease infinite;}
+    .open-text{font-size:0.6rem;color:var(--yolk);font-weight:700;letter-spacing:0.06em;}
+    .vi-sub{font-size:0.68rem;color:rgba(250,250,248,0.35);letter-spacing:0.04em;}
+    .vi-rows{}
+    .vi-row{
+      display:flex;gap:14px;align-items:flex-start;
+      padding:16px 24px;border-bottom:1px solid var(--border2);transition:background 0.2s;
+    }
+    .vi-row:last-child{border-bottom:none;}
+    .vi-row:hover{background:var(--off);}
+    .vi-ico{
+      width:34px;height:34px;border-radius:8px;
+      background:var(--yolk-dim);border:1px solid var(--yolk-border);
+      display:flex;align-items:center;justify-content:center;
+      font-size:0.85rem;flex-shrink:0;
+    }
+    .vi-lbl{font-size:0.56rem;color:var(--grey);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:2px;}
+    .vi-val{font-size:0.85rem;color:var(--char);font-weight:600;}
+    .vi-val a{color:var(--coral);text-decoration:none;}
+    .vi-val a:hover{color:var(--char);}
+    .vi-sub2{font-size:0.7rem;color:var(--grey);margin-top:2px;}
+    .svc-row{padding:16px 20px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border2);}
+    .svc{
+      padding:7px 14px;border-radius:6px;
+      border:1.5px solid var(--border);font-size:0.65rem;font-weight:700;color:var(--grey);
+      letter-spacing:0.04em;transition:all 0.2s;
+    }
+    .svc:hover{background:var(--char);color:var(--yolk);border-color:var(--char);}
+    .map-block{border-radius:16px;overflow:hidden;border:1px solid var(--border2);}
+    .map-block iframe{display:block;width:100%;height:380px;border:none;}
+    .map-foot{
+      padding:14px 20px;background:var(--white);border-top:1px solid var(--border2);
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .mf-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--char);}
+    .mf-link{color:var(--coral);font-size:0.7rem;font-weight:700;text-decoration:none;transition:color 0.2s;}
+    .mf-link:hover{color:var(--char);}
+
+    /* ── CTA ── */
+    #cta{background:var(--yolk);padding:90px 60px;text-align:center;position:relative;overflow:hidden;}
+    .cta-bg-n{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      font-family:'Syne',sans-serif;font-size:20rem;font-weight:800;
+      color:rgba(17,17,17,0.05);white-space:nowrap;pointer-events:none;user-select:none;
+    }
+    #cta .h2{color:var(--char);position:relative;z-index:2;}
+    #cta .h2 em{color:var(--white);}
+    .cta-desc{font-size:0.95rem;color:rgba(17,17,17,0.55);margin-bottom:36px;position:relative;z-index:2;line-height:1.8;}
+    .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;}
+    .btn-dark{
+      padding:14px 30px;border-radius:8px;
+      background:var(--char);color:var(--yolk);
+      font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+      text-decoration:none;transition:all 0.3s;
+    }
+    .btn-dark:hover{background:var(--char2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(17,17,17,0.2);}
+    .btn-outline-d{
+      padding:14px 30px;border-radius:8px;
+      border:2px solid rgba(17,17,17,0.2);color:rgba(17,17,17,0.7);
+      font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+      text-decoration:none;transition:all 0.3s;
+    }
+    .btn-outline-d:hover{border-color:var(--char);color:var(--char);transform:translateY(-2px);}
+
+    /* ── FOOTER ── */
+    footer{
+      background:var(--char2);padding:40px 60px;
+      display:grid;grid-template-columns:1fr auto 1fr;
+      align-items:center;gap:24px;
+    }
+    .f-logo{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:rgba(250,250,248,0.6);letter-spacing:-0.02em;}
+    .f-logo span{color:var(--yolk);}
+    .f-copy{font-size:0.62rem;color:rgba(250,250,248,0.2);text-align:center;line-height:2;letter-spacing:0.03em;}
+    .f-copy a{color:rgba(240,184,50,0.5);text-decoration:none;}
+    .f-right{text-align:right;}
+    .f-phone{color:var(--yolk-lt);font-weight:600;font-size:0.88rem;text-decoration:none;transition:color 0.2s;}
+    .f-phone:hover{color:var(--yolk);}
+    .f-web{display:block;font-size:0.6rem;color:rgba(250,250,248,0.2);text-decoration:none;margin-top:3px;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px){
+      .menu-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:1024px){
+      nav,nav.s{padding:14px 20px;}
+      .nav-links{display:none;}
+      .hero-inner{grid-template-columns:1fr;gap:40px;padding:110px 20px 70px;}
+      .hero-right{display:none;}
+      .sec{padding:80px 20px;}
+      #manifesto{padding:80px 20px;}
+      .mf-grid{grid-template-columns:1fr;gap:40px;}
+      .mf-img-main{aspect-ratio:16/9;}
+      .mf-overlay{display:none;}
+      .mf-stats{grid-template-columns:1fr 1fr 1fr;}
+      .rev-grid{grid-template-columns:1fr 1fr;}
+      .photo-grid{display:none;}
+      .visit-grid{grid-template-columns:1fr;}
+      footer{grid-template-columns:1fr;text-align:center;}
+      .f-right{text-align:center;}
+      #allday{padding:80px 20px;}
+      #gallery{padding:60px 20px;}
+      #cta{padding:80px 20px;}
+    }
+    @media(max-width:640px){
+      .menu-grid{grid-template-columns:1fr 1fr;}
+      .rev-grid{grid-template-columns:1fr;}
+      .mf-stats{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:400px){
+      .menu-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <div class="logo-mark">CL</div>
+    <div class="logo-text">Coffee <span>Lair</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#manifesto">ჩვენ შესახებ</a></li>
+    <li><a href="#menu">მენიუ</a></li>
+    <li><a href="#allday">All-Day</a></li>
+    <li><a href="#reviews">შეფასებები</a></li>
+    <li><a href="#visit">ვიზიტი</a></li>
+  </ul>
+  <a href="tel:551128307" class="nav-order">☎ 551 12 83 07</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-type">LAIR</div>
+  <div class="hero-glow"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill">
+        <div class="pill-dot"></div>
+        გიორგი ჩიტაიას 14 · ახლა ღიაა
+      </div>
+      <h1>
+        Coffee
+        <span class="yolk">Lair.</span>
+        <span class="small">საუზმე. ყოველთვის. ყველა დროს.</span>
+      </h1>
+      <p class="hero-tagline">
+        სირნიკი დილით? კი. ბენედიქტი საღამოს? არა პრობლემა.<br/>ვაფლი, ტოსტი, კროასანი — ნებისმიერ საათს.
+      </p>
+      <div class="hero-tags">
+        <span class="htag">🥞 All-Day Breakfast</span>
+        <span class="htag">💻 Work-Friendly</span>
+        <span class="htag">🎵 Good Music</span>
+        <span class="htag">🚗 Drive-Through</span>
+        <span class="htag">🚀 Delivery</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-yolk"><span>🍳 მენიუ</span></a>
+        <a href="#allday" class="btn-outline-w">All-Day Breakfast →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hbadge">
+        <div class="hbadge-n">4.3</div>
+        <div class="hbadge-l">★ 295 Reviews</div>
+      </div>
+      <div class="hcard hc-main">
+        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=700&q=85" alt="Coffee Lair food" />
+      </div>
+      <div class="hcard hc-sec">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=85" alt="Coffee" />
+      </div>
+      <div class="hrule-badge">
+        <div class="hrb-icon">🍳</div>
+        <div class="hrb-text">All Day</div>
+        <div class="hrb-sub">Breakfast Always</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="tick-item">Coffee Lair</div>
+    <div class="tick-item">All-Day Breakfast</div>
+    <div class="tick-item">სირნიკი</div>
+    <div class="tick-item">Matcha Flat White</div>
+    <div class="tick-item">Raf Coffee</div>
+    <div class="tick-item">Drive-Through</div>
+    <div class="tick-item">Work-Friendly</div>
+    <div class="tick-item">გიორგი ჩიტაია 14</div>
+    <div class="tick-item">4.3 ★ 295 Reviews</div>
+    <div class="tick-item">Coffee Lair</div>
+    <div class="tick-item">All-Day Breakfast</div>
+    <div class="tick-item">სირნიკი</div>
+    <div class="tick-item">Matcha Flat White</div>
+    <div class="tick-item">Raf Coffee</div>
+    <div class="tick-item">Drive-Through</div>
+    <div class="tick-item">Work-Friendly</div>
+    <div class="tick-item">გიორგი ჩიტაია 14</div>
+    <div class="tick-item">4.3 ★ 295 Reviews</div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="ct">
+    <div class="mf-grid">
+      <div class="rvl">
+        <span class="eyebrow">ჩვენ შესახებ</span>
+        <h2 class="h2">წესები?<br/><em>არა, გმადლობთ.</em></h2>
+        <p class="sub">Coffee Lair-ი არ ეთანხმება წესს, რომ 12:00 საათის შემდეგ საუზმის ჭამა შეუძლებელია. ეს სივრცე შენია — გამოიყენე ისე, როგორც გინდა.</p>
+        <div class="mf-rule">
+          "Breakfast all day — because we're against the rules that say you can't eat your favorite dishes after 12:00."<br/>
+          <span style="font-size:0.8em;opacity:0.5">— Coffee Lair, owner</span>
+        </div>
+        <div class="mf-stats" style="margin-top:36px">
+          <div class="mf-stat rv d1">
+            <div class="mf-stat-n">295<span class="mf-stat-u">+</span></div>
+            <div class="mf-stat-l">Google Reviews</div>
+          </div>
+          <div class="mf-stat rv d2">
+            <div class="mf-stat-n">11<span class="mf-stat-u">★</span></div>
+            <div class="mf-stat-l">Syrniki Reviews</div>
+          </div>
+          <div class="mf-stat rv d3">
+            <div class="mf-stat-n">∞</div>
+            <div class="mf-stat-l">საუზმის დრო</div>
+          </div>
+        </div>
+      </div>
+      <div class="mf-img rvr">
+        <div class="mf-img-main">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=85" alt="Coffee Lair interior" loading="lazy" />
+        </div>
+        <div class="mf-overlay">
+          <div class="mf-overlay-top">
+            <div class="mf-overlay-dot"></div>
+            <div class="mf-overlay-lbl">Work-Friendly</div>
+          </div>
+          <div class="mf-overlay-text">Come. Sit. Stay.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="sec">
+  <div class="ct">
+    <div class="menu-top">
+      <div class="rv">
+        <span class="eyebrow">მენიუ</span>
+        <h2 class="h2" style="margin-bottom:0">All-Day<br/><em>Favorites</em></h2>
+      </div>
+      <div class="menu-tabs rv">
+        <button class="mtab active" onclick="filterM('all',this)">ყველა</button>
+        <button class="mtab" onclick="filterM('breakfast',this)">საუზმე</button>
+        <button class="mtab" onclick="filterM('coffee',this)">ყავა</button>
+        <button class="mtab" onclick="filterM('sweet',this)">სატკბო</button>
+      </div>
+    </div>
+    <div class="menu-grid" id="mGrid">
+      <div class="mi rv d1" data-cat="breakfast">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=500&q=80" alt="Syrniki" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">★ ყველაზე პოპულარული</div>
+          <div class="mi-name">Syrniki / Cottage Cheese Pancakes</div>
+          <p class="mi-desc">ხაჭოს პანქეიქი, ნაღები, ან ხილი — 11 ადამიანი სპეციალურად ახსენებს. საუზმის ვარსკვლავი.</p>
+          <div class="mi-foot"><div class="mi-price">16 ₾</div><div class="mi-hot">★ 11 reviews</div></div>
+        </div>
+      </div>
+      <div class="mi rv d2" data-cat="breakfast">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Signature Eggs" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">სიგნატურა</div>
+          <div class="mi-name">Lair's Signature Scrambled Eggs</div>
+          <p class="mi-desc">Coffee Lair-ის სპეციალური კვერცხი — კრემისებური, ნაზი, სახლური ტოსტით.</p>
+          <div class="mi-foot"><div class="mi-price">18 ₾</div></div>
+        </div>
+      </div>
+      <div class="mi rv d3" data-cat="breakfast">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=80" alt="Waffle" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">სპეციალური · 8 reviews</div>
+          <div class="mi-name">Waffle with Sun-Dried Tomatoes</div>
+          <p class="mi-desc">ვაფლი მზეში გამხმარი პომიდვრით — ყველაზე გამბედავი კომბინაცია მენიუში. გასინჯე.</p>
+          <div class="mi-foot"><div class="mi-price">17 ₾</div><div class="mi-hot">Savory</div></div>
+        </div>
+      </div>
+      <div class="mi rv d4" data-cat="breakfast">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=500&q=80" alt="Croissant" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">საუზმე</div>
+          <div class="mi-name">Croissant with Ice Cream</div>
+          <p class="mi-desc">ბაზელი კროასანი, ნაყინი — ლამაზი, არარეალური, Instagram-ready.</p>
+          <div class="mi-foot"><div class="mi-price">14 ₾</div></div>
+        </div>
+      </div>
+      <div class="mi rv d5" data-cat="coffee">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Matcha Flat White" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">ყავა & სასმელი</div>
+          <div class="mi-name">Matcha Flat White 250ml</div>
+          <p class="mi-desc">ფრეშ matcha, flat white — ნაზი, მდიდარი, ყველა სეზონის საყვარელი.</p>
+          <div class="mi-foot"><div class="mi-price">14 ₾</div><div class="mi-hot">Popular</div></div>
+        </div>
+      </div>
+      <div class="mi rv d6" data-cat="coffee">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Raf Coffee" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">ყავა · 6 reviews</div>
+          <div class="mi-name">Raf Coffee & Black Tea</div>
+          <p class="mi-desc">Raf ყავა — ვანილი, ნაღები, ესპრესო. ან Black Tea — სუფთა, სხეული, კლასიკა.</p>
+          <div class="mi-foot"><div class="mi-price">12 ₾</div></div>
+        </div>
+      </div>
+      <div class="mi rv d1" data-cat="sweet">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80" alt="Cheesecake" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">სატკბო · 6 reviews</div>
+          <div class="mi-name">Cheesecake</div>
+          <p class="mi-desc">ყავასთან ერთად სრულყოფილი ჩიზქეიქი — კრემისებური, ნაზი, ყოველ ვიზიტზე სახვსებული.</p>
+          <div class="mi-foot"><div class="mi-price">15 ₾</div><div class="mi-hot">6 Reviews</div></div>
+        </div>
+      </div>
+      <div class="mi rv d2" data-cat="sweet">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=80" alt="Brownie" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">სატკბო</div>
+          <div class="mi-name">Brownie with Ice Cream & Vanilla Milkshake</div>
+          <p class="mi-desc">ცხელი ბრაუნი + ნაყინი, ან ვანილის მილქშეიქი — ორი გზა ბედნიერებამდე.</p>
+          <div class="mi-foot"><div class="mi-price">16 ₾</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL-DAY BANNER -->
+<section id="allday">
+  <div class="ad-bg">BREAKFAST</div>
+  <div class="ct" style="position:relative;z-index:2">
+    <span class="eyebrow rv" style="color:var(--yolk);justify-content:center">ფილოსოფია</span>
+    <h2 class="h2 rv" style="text-align:center">საუზმე<br/><em>ყოველთვის.</em></h2>
+    <p class="ad-rule rv">
+      სირნიკი დილით? კი. ბენედიქტი საღამოს? არა პრობლემა. ვაფლი, ტოსტი, კროასანი ყავასთან — ზუსტად ასე. Coffee Lair-ში საუზმე იწყება მაშინ, როდესაც გაიღვიძებ.
+    </p>
+    <div class="ad-times rv">
+      <div class="adtime">🌅 9:00 — სირნიკი</div>
+      <div class="adtime">☀️ 12:00 — კვერცხი</div>
+      <div class="adtime">🌆 16:00 — ბენედიქტი</div>
+      <div class="adtime">🌙 20:00 — ვაფლი</div>
+      <div class="adtime">🌙 00:00 — კროასანი</div>
+    </div>
+    <div class="ad-btns rv">
+      <a href="#menu" class="btn-yolk"><span>🍳 მენიუ ნახე</span></a>
+      <a href="tel:551128307" class="btn-outline-w">📞 შეუკვეთე</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec">
+  <div class="ct">
+    <div class="rev-top-row rv">
+      <div>
+        <span class="eyebrow">შეფასებები</span>
+        <h2 class="h2" style="margin-bottom:0">სტუმრები<br/><em>ამბობენ</em></h2>
+      </div>
+      <div>
+        <div class="rev-score-inline" style="margin-bottom:16px">
+          <div class="rev-num">4.3</div>
+          <div>
+            <div class="rev-stars">★★★★★</div>
+            <div class="rev-of">295 შეფასება · Google</div>
+          </div>
+        </div>
+        <div class="rev-tags-row">
+          <span class="rtag">🥞 syrniki — 11</span>
+          <span class="rtag">🧇 waffle — 8</span>
+          <span class="rtag">☕ raf coffee — 6</span>
+          <span class="rtag">🍰 cheesecake — 6</span>
+        </div>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="rc rv d1">
+        <div class="rc-top">
+          <div class="rc-stars">★★★★★</div>
+          <div class="rc-flag">🇰🇷</div>
+        </div>
+        <p class="rc-text">"Really great coffee, excellent music on rotation, easy to get some work done in. You can order in English if you need to and the staff are very friendly. Highly recommend it!"</p>
+        <div class="rc-owner">
+          <div class="rc-owner-l">Coffee Lair — პასუხი</div>
+          <div class="rc-owner-t">Thank you so much for the kind words! We're really glad you enjoyed the coffee, music, and atmosphere — always happy to see you again ☕️</div>
+        </div>
+        <div class="rc-foot">
+          <div class="rc-av rc-av-a">J</div>
+          <div>
+            <div class="rc-name">Jaemin Eun</div>
+            <div class="rc-meta">Local Guide · 16 reviews · 5 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="rc rv d2">
+        <div class="rc-top">
+          <div class="rc-stars">★★★★☆</div>
+          <div class="rc-flag">🌍</div>
+        </div>
+        <p class="rc-text">"The cafe is clean and cool with nice tables and a great menu of drinks and food. They tried and that's enough — good atmosphere and great craft beer variety."</p>
+        <div class="rc-owner">
+          <div class="rc-owner-l">Coffee Lair — პასუხი</div>
+          <div class="rc-owner-t">Thank you for sharing your feedback 🙏 We're glad you enjoyed the atmosphere and selection of drinks. We're continuously improving!</div>
+        </div>
+        <div class="rc-foot">
+          <div class="rc-av rc-av-b">M</div>
+          <div>
+            <div class="rc-name">MountainAsh</div>
+            <div class="rc-meta">Local Guide · 68 reviews · 10 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="rc rv d3">
+        <div class="rc-top">
+          <div class="rc-stars">★★★★★</div>
+          <div class="rc-flag">🇮🇪</div>
+        </div>
+        <p class="rc-text">"I had really positive experiences here during my 5 weeks in Tbilisi. I'd often come here to work. The staff leave you alone to do your thing, but the coffee and drinks are good."</p>
+        <div class="rc-owner">
+          <div class="rc-owner-l">Coffee Lair — პასუხი</div>
+          <div class="rc-owner-t">Thank you so much! We're really glad Coffee Lair was part of your Tbilisi experience ☕</div>
+        </div>
+        <div class="rc-foot">
+          <div class="rc-av rc-av-c">A</div>
+          <div>
+            <div class="rc-name">Aisling Smith</div>
+            <div class="rc-meta">Local Guide · 60 reviews · 1 year ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="ct">
+    <div class="gal-head rv">
+      <div>
+        <span class="eyebrow">ფოტო</span>
+        <h2 class="h2">Lair's<br/><em>Vibes</em></h2>
+      </div>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="ig-link">Instagram ↗</a>
+    </div>
+    <div class="photo-grid rv">
+      <div class="pg"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=700&q=80" alt="Syrniki" loading="lazy" /></div>
+      <div class="pg"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Coffee" loading="lazy" /></div>
+      <div class="pg"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Interior" loading="lazy" /></div>
+      <div class="pg"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=80" alt="Waffles" loading="lazy" /></div>
+      <div class="pg"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=80" alt="Cheesecake" loading="lazy" /></div>
+      <div class="pg"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Raf Coffee" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="sec">
+  <div class="ct">
+    <div class="rv" style="text-align:center;margin-bottom:56px">
+      <span class="eyebrow" style="justify-content:center">გვეწვიე</span>
+      <h2 class="h2" style="text-align:center">გიორგი ჩიტაიას<br/><em>14</em></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="rvl">
+        <div class="vi-card">
+          <div class="vi-head">
+            <div class="vi-head-row">
+              <div class="vi-title">Coffee Lair</div>
+              <div class="open-badge">
+                <div class="open-dot"></div>
+                <div class="open-text">Opens 10 AM</div>
+              </div>
+            </div>
+            <div class="vi-sub">გიორგი ჩიტაიას ქ. 14, თბილისი</div>
+          </div>
+          <div class="vi-rows">
+            <div class="vi-row">
+              <div class="vi-ico">📍</div>
+              <div>
+                <div class="vi-lbl">მისამართი</div>
+                <div class="vi-val">გიორგი ჩიტაიას ქ. 14, თბილისი</div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">📞</div>
+              <div>
+                <div class="vi-lbl">ტელეფონი</div>
+                <div class="vi-val"><a href="tel:551128307">551 12 83 07</a></div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">🕙</div>
+              <div>
+                <div class="vi-lbl">სამუშაო საათები</div>
+                <div class="vi-val">ყოველდღე 10:00-დან</div>
+                <div class="vi-sub2">All-day breakfast always available</div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">💰</div>
+              <div>
+                <div class="vi-lbl">ფასები</div>
+                <div class="vi-val">10 – 30 ₾ ერთ ადამიანზე</div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">🌐</div>
+              <div>
+                <div class="vi-lbl">ვებ-გვერდი</div>
+                <div class="vi-val"><a href="https://coffeelair.ps.me" target="_blank" rel="noopener">coffeelair.ps.me</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="svc-row">
+            <div class="svc">🍽 Dine-in</div>
+            <div class="svc">🚗 Drive-Through</div>
+            <div class="svc">🚀 Delivery</div>
+            <div class="svc">💻 Work-Friendly</div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="map-block">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2979.0!2d44.8050!3d41.6960!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440!2s14+Giorgi+Chitaia+Tbilisi!5e0!3m2!1ska!2sge!4v1"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Coffee Lair on Google Maps">
+          </iframe>
+          <div class="map-foot">
+            <div class="mf-name">Coffee Lair</div>
+            <a href="https://maps.google.com/?q=Coffee+Lair+14+Giorgi+Chitaia+Tbilisi" target="_blank" rel="noopener" class="mf-link">↗ Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg-n">LAIR</div>
+  <div class="ct">
+    <span class="eyebrow rv" style="justify-content:center;color:var(--coral)">მოგვხედე</span>
+    <h2 class="h2 rv">მოდი.<br/><em>ჯდი. დარჩი.</em></h2>
+    <p class="cta-desc rv">გიორგი ჩიტაიას 14 · 10:00-დან · ყოველ დღე · All-Day Breakfast</p>
+    <div class="cta-btns rv">
+      <a href="tel:551128307" class="btn-dark">📞 551 12 83 07</a>
+      <a href="https://coffeelair.ps.me" target="_blank" rel="noopener" class="btn-outline-d">coffeelair.ps.me ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Coffee <span>Lair</span></div>
+  <div class="f-copy">
+    © 2025 Coffee Lair · გიორგი ჩიტაიას 14, თბილისი<br/>
+    Built by <a href="https://codesmyth.dev">CodesMyth</a>
+  </div>
+  <div class="f-right">
+    <a href="tel:551128307" class="f-phone">551 12 83 07</a>
+    <a href="https://coffeelair.ps.me" target="_blank" rel="noopener" class="f-web">coffeelair.ps.me</a>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cur');
+  let cx=0,cy=0,lx=0,ly=0;
+  document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
+  (function loop(){
+    lx+=(cx-lx)*0.11;ly+=(cy-ly)*0.11;
+    cur.style.left=lx+'px';cur.style.top=ly+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button,.mi,.rc,.mf-stat,.htag,.adtime').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('h'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('h'));
+  });
+
+  // Nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>60),{passive:true});
+
+  // Reveal
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+  },{threshold:0.08});
+  document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>io.observe(el));
+
+  // Menu filter
+  function filterM(cat, btn){
+    document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#mGrid .mi').forEach(el=>{
+      const show = cat==='all' || el.dataset.cat===cat;
+      el.style.opacity = show ? '1' : '0.15';
+      el.style.transform = show ? '' : 'scale(0.97)';
+      el.style.pointerEvents = show ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
